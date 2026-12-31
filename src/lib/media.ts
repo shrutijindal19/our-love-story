@@ -30,8 +30,22 @@ export const PHOTOS = {
   welcomeBottom: [us4.url, us5.url, us6.url],
   // Page 3: the photo inside the heart frame.
   passcodeHeart: heartPhoto.url,
-  finalPolaroid: couple4.url,
-  memories: [couple1.url, couple2.url, couple3.url, couple4.url, couple5.url, couple6.url],
+  finalPolaroid: couple4,
+    memories: [
+    couple1,
+    couple2,
+    couple3,
+    couple4,
+    couple5,
+    couple6,
+    couple7,
+    couple8,
+    couple9,
+    couple10,
+    couple11,
+    couple12,
+    couple13,
+  ],
 };
 
 export const MUSIC_URL = music.url;
