@@ -105,9 +105,10 @@
   --ivory: oklch(0.962 0.022 85);
   --paper: oklch(0.985 0.012 88);
   --beige: oklch(0.885 0.04 78);
-  --dusty-pink: oklch(0.8 0.062 15);
+  --dusty-pink: oklch(0.8 0.085 18);
   --coffee: oklch(0.4 0.05 50);
-  --burgundy: oklch(0.37 0.11 15);
+  /* the scrapbook's main red (the owner asked for red on every page) */
+  --burgundy: oklch(0.47 0.185 24);
   --kraft: oklch(0.78 0.06 70);
   --love-red: oklch(0.52 0.19 24);
   --love-red-deep: oklch(0.4 0.16 24);
