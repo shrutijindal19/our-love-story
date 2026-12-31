@@ -25,12 +25,19 @@ export const LETTER = {
 
 // Page 5: handwritten captions under each Polaroid (leave "" for none).
 export const MEMORY_CAPTIONS = [
-  "our favourite walk ♡",
-  "coffee & you",
-  "sunsets with you",
-  "city lights",
-  "wherever, with you",
-  "lazy sundays",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+  "",
+  ""
 ];
 
 // Page 6: her resolutions, kept exactly as written.
