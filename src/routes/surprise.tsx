@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { Heart, PageHeading, ScrapbookPage, WashiTape } from "@/components/scrapbook";
+import { Heart, PageHeading, PageNav, ScrapbookPage, WashiTape } from "@/components/scrapbook";
 
 export const Route = createFileRoute("/surprise")({
   head: () => ({
@@ -65,6 +65,7 @@ function Surprise() {
           </p>
         </div>
       </div>
+      <PageNav back="/" />
     </ScrapbookPage>
   );
 }

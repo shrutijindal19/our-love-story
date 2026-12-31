@@ -79,6 +79,8 @@
   --color-coffee: var(--coffee);
   --color-burgundy: var(--burgundy);
   --color-kraft: var(--kraft);
+  --color-letter: var(--letter);
+  --color-envelope: var(--envelope);
   --color-love-red: var(--love-red);
   --color-love-red-deep: var(--love-red-deep);
   --color-blush: var(--blush);
@@ -120,6 +122,9 @@
   /* the scrapbook's main red (the owner asked for red on every page) */
   --burgundy: oklch(0.43 0.16 23);
   --kraft: oklch(0.78 0.06 70);
+  /* light brown paper of the letter and the resolutions, and the darker envelope behind it */
+  --letter: oklch(0.85 0.055 72);
+  --envelope: oklch(0.6 0.075 58);
   --love-red: oklch(0.47 0.17 24);
   --love-red-deep: oklch(0.37 0.14 23);
   --blush: oklch(0.91 0.045 15);

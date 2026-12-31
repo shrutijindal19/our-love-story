@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 
-import { Heart, PageHeading, ScrapbookPage } from "@/components/scrapbook";
+import { Heart, PageHeading, PageNav, ScrapbookPage } from "@/components/scrapbook";
 import { PHOTOS } from "@/lib/media";
 import { isCorrectPasscode, UNLOCK_KEY } from "@/lib/passcode";
 
@@ -213,6 +213,8 @@ function Passcode() {
           <span className="text-ivory">{ERRORS[(attempts - 1) % ERRORS.length]}</span>
         ) : null}
       </p>
+
+      <PageNav back="/surprise" />
     </ScrapbookPage>
   );
 }

@@ -58,13 +58,17 @@ function Forever() {
           Happy New Year, my love
         </p>
 
-        <Link
-          to="/"
-          className="btn-paper mt-10 animate-page-in"
+        <div
+          className="mt-10 flex flex-wrap items-center justify-center gap-4 animate-page-in"
           style={{ animationDelay: "5.6s", animationDuration: "1.5s" }}
         >
-          Read our story again ♡
-        </Link>
+          <Link to="/resolutions" className="btn-paper">
+            ← Back
+          </Link>
+          <Link to="/" className="btn-paper">
+            Read our story again ♡
+          </Link>
+        </div>
       </div>
     </ScrapbookPage>
   );

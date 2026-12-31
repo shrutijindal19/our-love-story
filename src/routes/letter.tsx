@@ -30,7 +30,7 @@ function Letter() {
         {/* vintage envelope peeking out behind the letter */}
         <div
           aria-hidden="true"
-          className="absolute -inset-x-3 -bottom-6 top-16 rotate-1 animate-rise rounded-sm bg-kraft shadow-polaroid sm:-inset-x-8"
+          className="absolute -inset-x-3 -bottom-6 top-16 rotate-1 animate-rise rounded-sm bg-envelope shadow-polaroid sm:-inset-x-8"
         >
           <div className="absolute inset-x-0 top-0 h-3 bg-[repeating-linear-gradient(135deg,var(--burgundy)_0_14px,var(--paper)_14px_28px,var(--coffee)_28px_42px,var(--paper)_42px_56px)] opacity-70" />
           <div className="absolute inset-x-0 bottom-0 h-3 bg-[repeating-linear-gradient(135deg,var(--burgundy)_0_14px,var(--paper)_14px_28px,var(--coffee)_28px_42px,var(--paper)_42px_56px)] opacity-70" />
@@ -38,7 +38,7 @@ function Letter() {
 
         <article
           data-testid="love-letter"
-          className="relative origin-top -rotate-1 animate-unfold bg-paper px-6 pb-16 pt-24 shadow-polaroid [animation-delay:0.55s] sm:px-14 sm:pt-12"
+          className="relative origin-top -rotate-1 animate-unfold bg-letter px-6 pb-16 pt-24 shadow-polaroid [animation-delay:0.55s] sm:px-14 sm:pt-12"
         >
           <span aria-hidden="true" className="letter-creases animate-crease [animation-delay:1.6s]" />
           {/* stamp + postmark */}
@@ -48,7 +48,7 @@ function Letter() {
               <br />
               2027
             </span>
-            <span className="flex h-16 w-13 -rotate-3 items-center justify-center border-4 border-dotted border-paper bg-dusty-pink text-2xl text-burgundy outline-1 outline-coffee/20">
+            <span className="flex h-16 w-13 -rotate-3 items-center justify-center border-4 border-dotted border-letter bg-dusty-pink text-2xl text-burgundy outline-1 outline-coffee/20">
               ♡
             </span>
           </div>
@@ -60,7 +60,7 @@ function Letter() {
             {LETTER.greeting}
           </p>
 
-          <div className="lined-paper mt-6 space-y-0 font-hand text-2xl leading-[2.1rem] text-coffee sm:text-[1.7rem]">
+          <div className="mt-6 space-y-0 font-hand text-2xl leading-[2.1rem] text-coffee sm:text-[1.7rem]">
             {LETTER.paragraphs.map((paragraph, i) => (
               <p
                 key={paragraph}

@@ -33,11 +33,13 @@ export const MEMORY_CAPTIONS = [
   "lazy sundays",
 ];
 
-// Page 6: New Year resolutions for the two of us.
+// Page 6: her resolutions, kept exactly as written.
+export const RESOLUTIONS_HEADING = "My resolutions for you in 2027";
 export const RESOLUTIONS = [
-  "Your first resolution for us goes here…",
-  "Your second resolution goes here…",
-  "Your third resolution goes here…",
-  "Your fourth resolution goes here…",
-  "Your fifth resolution goes here…",
+  "Give you lots of hugs",
+  "Give you lots of kisses",
+  "Do endless drama",
+  "Do less fights with you",
+  "Make lots of memories",
+  "And loves you endlessly",
 ];

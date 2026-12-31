@@ -14,6 +14,7 @@ import us3 from "@/assets/us-3.jpg.asset.json";
 import us4 from "@/assets/us-4.jpg.asset.json";
 import us5 from "@/assets/us-5.jpg.asset.json";
 import us6 from "@/assets/us-6.jpg.asset.json";
+import heartPhoto from "@/assets/heart-photo.jpg.asset.json";
 import music from "@/assets/romantic-instrumental.mp3.asset.json";
 
 export const PHOTOS = {
@@ -21,7 +22,7 @@ export const PHOTOS = {
   welcomeTop: [us1.url, us2.url, us3.url],
   welcomeBottom: [us4.url, us5.url, us6.url],
   // Page 3: the photo inside the heart frame.
-  passcodeHeart: couple2.url,
+  passcodeHeart: heartPhoto.url,
   finalPolaroid: couple4.url,
   memories: [couple1.url, couple2.url, couple3.url, couple4.url, couple5.url, couple6.url],
 };
