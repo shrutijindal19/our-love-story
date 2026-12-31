@@ -11,9 +11,11 @@ import couple6 from "@/assets/couple-6.jpg.asset.json";
 import music from "@/assets/romantic-instrumental.mp3.asset.json";
 
 export const PHOTOS = {
-  welcomeTop: couple1.url,
-  welcomeBottom: couple3.url,
-  passcodeCamera: couple2.url,
+  // Page 1: three Polaroids above the title and three below.
+  welcomeTop: [couple1.url, couple2.url, couple5.url],
+  welcomeBottom: [couple3.url, couple4.url, couple6.url],
+  // Page 3: the photo inside the heart frame.
+  passcodeHeart: couple2.url,
   finalPolaroid: couple4.url,
   memories: [couple1.url, couple2.url, couple3.url, couple4.url, couple5.url, couple6.url],
 };

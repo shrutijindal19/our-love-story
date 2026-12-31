@@ -3,6 +3,12 @@
  * so they can be replaced in one place.
  */
 
+// Page 1: captions under the three Polaroids above and below the title (leave "" for none).
+export const WELCOME_CAPTIONS = {
+  top: ["us ♡", "my favourite", "you & me"],
+  bottom: ["always", "forever", "my home"],
+};
+
 // Page 4: the love letter. Each entry is one paragraph.
 export const LETTER = {
   greeting: "My dearest dobu,",

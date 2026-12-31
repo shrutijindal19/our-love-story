@@ -1,8 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-import { PageHeading, ScrapbookPage } from "@/components/scrapbook";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { Heart, PageHeading, ScrapbookPage } from "@/components/scrapbook";
 import { PHOTOS } from "@/lib/media";
 import { isCorrectPasscode, UNLOCK_KEY } from "@/lib/passcode";
 
@@ -26,35 +25,55 @@ const ERRORS = [
   "Nope! Have you forgotten already? 🥺",
 ];
 
-function VintageCamera({ photo }: { photo: string }) {
+const CODE_LENGTH = 6;
+const HEART_PATH =
+  "M100 176 C40 132 10 96 10 60 C10 30 32 12 58 12 C76 12 92 22 100 38 C108 22 124 12 142 12 C168 12 190 30 190 60 C190 96 160 132 100 176 Z";
+
+/** Heart-shaped photo with a lace edge. */
+function HeartFrame({ photo }: { photo: string }) {
   return (
-    <div className="relative mx-auto w-72 sm:w-80" aria-label="Vintage camera with our photo">
-      {/* top plate */}
-      <div className="mx-6 flex items-end justify-between">
-        <span className="h-5 w-14 rounded-t-md bg-coffee" />
-        <span className="h-9 w-24 rounded-t-lg border-2 border-b-0 border-coffee bg-beige" />
-        <span className="h-4 w-8 rounded-t-full bg-burgundy" />
-      </div>
-      {/* body */}
-      <div className="relative rounded-2xl bg-coffee p-4 shadow-polaroid">
-        <div className="absolute inset-x-0 top-0 h-5 rounded-t-2xl bg-beige/90" />
-        <div className="absolute inset-x-0 bottom-0 h-4 rounded-b-2xl bg-beige/90" />
-        <span className="absolute left-5 top-8 h-5 w-9 rounded-sm border-2 border-beige/70 bg-foreground/60" />
-        <span className="absolute right-5 top-8 h-4 w-4 rounded-full bg-burgundy ring-2 ring-beige/70" />
-        {/* lens */}
-        <div className="relative mx-auto my-6 aspect-square w-52 rounded-full bg-foreground p-2.5 ring-4 ring-beige/80 sm:w-60">
-          <div className="h-full w-full overflow-hidden rounded-full ring-2 ring-kraft">
-            <img
-              src={photo}
-              alt="The two of us, seen through the camera lens"
-              className="h-full w-full object-cover sepia-[0.3]"
-            />
-          </div>
-          <span className="pointer-events-none absolute left-8 top-8 h-10 w-16 -rotate-45 rounded-full bg-paper/25 blur-md" />
-        </div>
-        <p className="relative text-center font-hand text-xl text-beige">smile, baby ♡</p>
-      </div>
-    </div>
+    <svg
+      viewBox="-22 -20 244 220"
+      role="img"
+      aria-label="The two of us in a heart frame"
+      className="w-72 drop-shadow-[0_14px_18px_color-mix(in_oklab,var(--love-red-deep)_35%,transparent)] sm:w-96"
+    >
+      <defs>
+        <clipPath id="heart-clip">
+          <path d={HEART_PATH} />
+        </clipPath>
+      </defs>
+      {/* lace scallops */}
+      <path
+        d={HEART_PATH}
+        fill="none"
+        className="stroke-love-red"
+        strokeWidth="26"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray="0.1 19.4"
+      />
+      <path d={HEART_PATH} className="fill-love-red stroke-love-red" strokeWidth="14" strokeLinejoin="round" />
+      <path
+        d={HEART_PATH}
+        fill="none"
+        className="stroke-blush"
+        strokeWidth="5"
+        strokeLinecap="round"
+        strokeDasharray="0.1 9.7"
+        transform="translate(100 94) scale(1.075) translate(-100 -94)"
+      />
+      <image
+        href={photo}
+        x="6"
+        y="8"
+        width="188"
+        height="172"
+        preserveAspectRatio="xMidYMid slice"
+        clipPath="url(#heart-clip)"
+      />
+      <path d={HEART_PATH} fill="none" className="stroke-paper" strokeWidth="3" />
+    </svg>
   );
 }
 
@@ -65,72 +84,135 @@ function Passcode() {
   const [wrong, setWrong] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
 
-  const check = (value: string) => {
-    if (isCorrectPasscode(value)) {
-      window.sessionStorage.setItem(UNLOCK_KEY, "1");
+  const press = useCallback(
+    (digit: string) => {
+      if (unlocked || code.length >= CODE_LENGTH) return;
+      const next = code + digit;
       setWrong(false);
-      setUnlocked(true);
-      window.setTimeout(() => void navigate({ to: "/letter" }), 1100);
-    } else {
-      setAttempts((n) => n + 1);
-      setWrong(true);
-      setCode("");
-    }
-  };
+      if (next.length < CODE_LENGTH) {
+        setCode(next);
+        return;
+      }
+      if (isCorrectPasscode(next)) {
+        setCode(next);
+        window.sessionStorage.setItem(UNLOCK_KEY, "1");
+        setUnlocked(true);
+        window.setTimeout(() => void navigate({ to: "/letter" }), 1100);
+      } else {
+        setAttempts((n) => n + 1);
+        setWrong(true);
+        setCode("");
+      }
+    },
+    [code, unlocked, navigate],
+  );
 
-  const slotClass =
-    "h-13 w-10 border-coffee/40 bg-paper font-serif text-2xl text-burgundy shadow-none sm:h-16 sm:w-13 sm:text-3xl";
+  const erase = useCallback(() => {
+    if (!unlocked) setCode((c) => c.slice(0, -1));
+  }, [unlocked]);
+
+  const clear = useCallback(() => {
+    if (!unlocked) setCode("");
+  }, [unlocked]);
+
+  // typing on a real keyboard works too
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (/^[0-9]$/.test(event.key)) press(event.key);
+      else if (event.key === "Backspace") erase();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [press, erase]);
+
+  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "erase", "9", "0", "clear"];
 
   return (
     <ScrapbookPage page={3}>
-      <PageHeading>A little secret before we begin...</PageHeading>
+      <PageHeading className="text-love-red-deep">A little secret before we begin...</PageHeading>
       <p className="mt-3 font-hand text-2xl text-coffee">six little numbers only we know</p>
 
-      <div className="mt-10 animate-rise">
-        <VintageCamera photo={PHOTOS.passcodeCamera} />
-      </div>
-
-      <form
-        className="mt-10 flex flex-col items-center"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (code.length === 6) check(code);
-        }}
-      >
-        <div key={attempts} className={wrong ? "animate-shake" : ""}>
-          <InputOTP
-            maxLength={6}
-            value={code}
-            onChange={(value) => {
-              setCode(value);
-              if (value.length > 0) setWrong(false);
-            }}
-            onComplete={check}
-            inputMode="numeric"
-            pattern="^[0-9]*$"
-            aria-label="Six-digit passcode"
-            disabled={unlocked}
-          >
-            <InputOTPGroup>
-              {[0, 1, 2, 3, 4, 5].map((i) => (
-                <InputOTPSlot key={i} index={i} className={slotClass} />
-              ))}
-            </InputOTPGroup>
-          </InputOTP>
+      <div className="stripes-red mt-8 flex w-full flex-col items-center justify-center gap-8 rounded-3xl px-4 py-10 shadow-note sm:px-8 md:flex-row md:gap-12">
+        <div className="animate-rise">
+          <HeartFrame photo={PHOTOS.passcodeHeart} />
         </div>
 
-        <p role="status" aria-live="polite" className="mt-5 min-h-9 text-center font-hand text-2xl">
-          {unlocked ? (
-            <span className="text-burgundy">Yay, you remembered! ❤️ Opening...</span>
-          ) : wrong ? (
-            <span className="text-destructive">{ERRORS[(attempts - 1) % ERRORS.length]}</span>
-          ) : null}
-        </p>
+        <div key={attempts} className={wrong ? "animate-shake" : ""}>
+          <div className="scallop-red w-72 drop-shadow-[0_14px_18px_color-mix(in_oklab,var(--love-red-deep)_35%,transparent)] sm:w-80">
+            <div className="rounded-2xl bg-love-red px-5 pb-6 pt-5">
+              <h2 className="text-center text-lg tracking-[0.18em] text-paper">
+                ENTER PASSCODE <span aria-hidden="true">🔒</span>
+              </h2>
 
-        <button type="submit" className="btn-vintage mt-3" disabled={unlocked}>
-          Unlock our story
-        </button>
-      </form>
+              <div
+                role="group"
+                aria-label={`Passcode, ${code.length} of ${CODE_LENGTH} digits entered`}
+                className="mt-4 flex justify-center gap-2"
+              >
+                {Array.from({ length: CODE_LENGTH }, (_, i) => {
+                  const digit = code[i];
+                  return (
+                    <span
+                      key={i}
+                      data-testid="passcode-slot"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-paper font-serif text-xl leading-none lining-nums text-love-red ring-2 ring-paper ring-offset-2 ring-offset-love-red"
+                    >
+                      {digit ?? <Heart className="h-3 w-3 text-love-red/30" />}
+                    </span>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 grid grid-cols-4 gap-3">
+                {keys.map((key) =>
+                  key === "erase" ? (
+                    <button
+                      key={key}
+                      type="button"
+                      className="keypad-key"
+                      aria-label="Delete last digit"
+                      onClick={erase}
+                      disabled={unlocked}
+                    >
+                      ⌫
+                    </button>
+                  ) : key === "clear" ? (
+                    <button
+                      key={key}
+                      type="button"
+                      className="keypad-key"
+                      aria-label="Clear passcode"
+                      onClick={clear}
+                      disabled={unlocked}
+                    >
+                      ✕
+                    </button>
+                  ) : (
+                    <button
+                      key={key}
+                      type="button"
+                      className="keypad-key"
+                      onClick={() => press(key)}
+                      disabled={unlocked}
+                    >
+                      {key}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p role="status" aria-live="polite" className="mt-6 min-h-9 text-center font-hand text-2xl">
+        {unlocked ? (
+          <span className="text-love-red-deep">Yay, you remembered! ❤️ Opening...</span>
+        ) : wrong ? (
+          <span className="text-love-red">{ERRORS[(attempts - 1) % ERRORS.length]}</span>
+        ) : null}
+      </p>
     </ScrapbookPage>
   );
 }

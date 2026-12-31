@@ -91,6 +91,7 @@ type PolaroidProps = {
   rotate?: number;
   decoration?: "tape" | "clip" | "none";
   priority?: boolean;
+  size?: "md" | "sm";
   className?: string;
   style?: CSSProperties;
 };
@@ -102,20 +103,35 @@ export function Polaroid({
   rotate = -3,
   decoration = "tape",
   priority = false,
+  size = "md",
   className,
   style,
 }: PolaroidProps) {
+  const small = size === "sm";
   return (
     <figure
       className={cn(
-        "relative w-56 rotate-(--tilt) bg-paper p-3 pb-4 shadow-polaroid transition-[rotate,scale] duration-500 ease-out hover:scale-[1.04] hover:rotate-0",
+        "relative rotate-(--tilt) bg-paper shadow-polaroid transition-[rotate,scale] duration-500 ease-out hover:scale-[1.04] hover:rotate-0",
+        small ? "w-24 p-1.5 pb-1.5 sm:w-36 sm:p-2 md:w-40" : "w-56 p-3 pb-4",
         className,
       )}
       style={{ "--tilt": `${rotate}deg`, ...style } as CSSProperties}
     >
-      {decoration === "tape" && <WashiTape className="-top-3.5 left-1/2 -translate-x-1/2 -rotate-3" />}
+      {decoration === "tape" && (
+        <WashiTape
+          className={cn(
+            "left-1/2 -translate-x-1/2 -rotate-3",
+            small ? "-top-2.5 h-5 w-14 sm:w-16" : "-top-3.5",
+          )}
+        />
+      )}
       {decoration === "clip" && (
-        <PaperClip className="absolute -top-6 right-5 z-10 h-14 w-6 rotate-12 text-coffee/70" />
+        <PaperClip
+          className={cn(
+            "absolute z-10 rotate-12 text-coffee/70",
+            small ? "-top-4 right-2 h-9 w-4 sm:right-3" : "-top-6 right-5 h-14 w-6",
+          )}
+        />
       )}
       <div className="relative aspect-square overflow-hidden bg-beige">
         <img
@@ -127,7 +143,12 @@ export function Polaroid({
         />
         <span className="pointer-events-none absolute inset-0 shadow-[inset_0_0_30px_color-mix(in_oklab,var(--coffee)_35%,transparent)]" />
       </div>
-      <figcaption className="flex min-h-10 items-center justify-center pt-2 text-center font-hand text-2xl leading-tight text-coffee">
+      <figcaption
+        className={cn(
+          "flex items-center justify-center text-center font-hand leading-tight text-coffee",
+          small ? "min-h-6 pt-1 text-base sm:min-h-8 sm:text-xl" : "min-h-10 pt-2 text-2xl",
+        )}
+      >
         {caption}
       </figcaption>
     </figure>
