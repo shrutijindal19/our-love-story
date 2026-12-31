@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
 
+import { Celebration } from "@/components/celebration";
 import { cn } from "@/lib/utils";
 
 export type PagePath =
@@ -177,7 +178,7 @@ export function FloatingHearts({ dense = false }: { dense?: boolean }) {
           key={i}
           className={cn(
             "absolute -bottom-10 animate-float-heart opacity-0",
-            i % 2 === 0 ? "text-dusty-pink" : "text-burgundy/60",
+            i % 2 === 0 ? "text-rose" : "text-champagne/80",
           )}
           style={{
             left: h.left,
@@ -196,20 +197,26 @@ export function ScrapbookPage({
   page,
   children,
   denseHearts = false,
+  celebrate,
+  celebrateDelayMs = 0,
 }: {
   page: number;
   children: ReactNode;
   denseHearts?: boolean;
+  /** New Year confetti, fireworks and sparkles behind the page. */
+  celebrate?: "soft" | "grand";
+  celebrateDelayMs?: number;
 }) {
   return (
     <main className="relative min-h-screen overflow-x-hidden">
       <FloatingHearts dense={denseHearts} />
-      <FilmCamera className="pointer-events-none absolute -left-6 top-24 hidden h-28 w-36 -rotate-12 text-coffee/15 md:block" />
-      <FilmCamera className="pointer-events-none absolute -right-4 bottom-32 hidden h-24 w-32 rotate-12 text-coffee/15 md:block" />
+      {celebrate && <Celebration level={celebrate} delayMs={celebrateDelayMs} />}
+      <FilmCamera className="pointer-events-none absolute -left-6 top-24 hidden h-28 w-36 -rotate-12 text-ivory/15 md:block" />
+      <FilmCamera className="pointer-events-none absolute -right-4 bottom-32 hidden h-24 w-32 rotate-12 text-ivory/15 md:block" />
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-5xl animate-page-in flex-col items-center px-5 pb-32 pt-8 sm:px-8">
-        <p className="mb-6 font-hand text-xl text-muted-foreground">
-          <span className="text-dusty-pink">♡</span> page {page} of 7{" "}
-          <span className="text-dusty-pink">♡</span>
+        <p className="mb-6 font-hand text-xl text-champagne/85">
+          <span className="text-rose">♡</span> page {page} of 7{" "}
+          <span className="text-rose">♡</span>
         </p>
         {children}
       </div>
@@ -246,7 +253,7 @@ export function PageHeading({ children, className }: { children: ReactNode; clas
   return (
     <h1
       className={cn(
-        "max-w-3xl text-balance text-center text-4xl leading-tight text-burgundy sm:text-5xl md:text-6xl",
+        "max-w-3xl text-balance text-center text-4xl leading-tight text-ivory sm:text-5xl md:text-6xl",
         className,
       )}
     >

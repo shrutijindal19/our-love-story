@@ -29,7 +29,7 @@ function Memories() {
   return (
     <ScrapbookPage page={5}>
       <PageHeading>Some of Our Favourite Memories Together in 2026 ❤️</PageHeading>
-      <p className="mt-3 font-hand text-2xl text-coffee">every one of them, my favourite</p>
+      <p className="mt-3 font-hand text-2xl text-champagne">every one of them, my favourite</p>
 
       <div className="mt-14 flex w-full flex-wrap items-start justify-center gap-x-8 gap-y-12 sm:gap-x-12">
         {PHOTOS.memories.map((src, i) => (

@@ -45,7 +45,7 @@ function Resolutions() {
 
           <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-dashed border-coffee/30 pb-3">
             <p className="font-script text-4xl text-burgundy">Dear Diary,</p>
-            <p className="font-hand text-xl text-muted-foreground">1st January 2027</p>
+            <p className="font-hand text-xl text-coffee/70">1st January 2027</p>
           </header>
 
           <p className="mt-5 font-hand text-2xl text-coffee">This year, you &amp; I promise to...</p>

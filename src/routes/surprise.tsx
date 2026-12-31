@@ -35,7 +35,7 @@ function Surprise() {
           <WashiTape className="-top-3.5 left-8 -rotate-6" />
           <WashiTape className="-top-3.5 right-8 rotate-6" />
           <Heart className="mx-auto mb-4 h-8 w-8 animate-heartbeat text-dusty-pink" />
-          <PageHeading>Are you ready for a surprise?</PageHeading>
+          <PageHeading className="text-burgundy">Are you ready for a surprise?</PageHeading>
           <p className="mt-4 font-hand text-2xl text-coffee">choose wisely, my love...</p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

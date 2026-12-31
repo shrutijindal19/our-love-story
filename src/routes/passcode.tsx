@@ -130,8 +130,8 @@ function Passcode() {
 
   return (
     <ScrapbookPage page={3}>
-      <PageHeading className="text-love-red-deep">A little secret before we begin...</PageHeading>
-      <p className="mt-3 font-hand text-2xl text-coffee">six little numbers only we know</p>
+      <PageHeading>A little secret before we begin...</PageHeading>
+      <p className="mt-3 font-hand text-2xl text-champagne">six little numbers only we know</p>
 
       <div className="stripes-red mt-8 flex w-full flex-col items-center justify-center gap-8 rounded-3xl px-4 py-10 shadow-note sm:px-8 md:flex-row md:gap-12">
         <div className="animate-rise">
@@ -208,9 +208,9 @@ function Passcode() {
 
       <p role="status" aria-live="polite" className="mt-6 min-h-9 text-center font-hand text-2xl">
         {unlocked ? (
-          <span className="text-love-red-deep">Yay, you remembered! ❤️ Opening...</span>
+          <span className="text-champagne">Yay, you remembered! ❤️ Opening...</span>
         ) : wrong ? (
-          <span className="text-love-red">{ERRORS[(attempts - 1) % ERRORS.length]}</span>
+          <span className="text-ivory">{ERRORS[(attempts - 1) % ERRORS.length]}</span>
         ) : null}
       </p>
     </ScrapbookPage>

@@ -82,13 +82,19 @@
   --color-love-red: var(--love-red);
   --color-love-red-deep: var(--love-red-deep);
   --color-blush: var(--blush);
+  --color-wine: var(--wine);
+  --color-deep-red: var(--deep-red);
+  --color-rose: var(--rose);
+  --color-champagne: var(--champagne);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-hand: "Caveat", "Segoe Script", cursive;
   --font-script: "Great Vibes", "Caveat", cursive;
   --shadow-polaroid:
-    0 1px 2px color-mix(in oklab, var(--coffee) 18%, transparent),
-    0 14px 30px -12px color-mix(in oklab, var(--coffee) 45%, transparent);
-  --shadow-note: 0 8px 22px -12px color-mix(in oklab, var(--coffee) 40%, transparent);
+    0 1px 2px color-mix(in oklab, black 30%, transparent),
+    0 18px 34px -12px color-mix(in oklab, black 60%, transparent);
+  --shadow-note: 0 10px 24px -12px color-mix(in oklab, black 55%, transparent);
 }
 
 @theme {
@@ -98,6 +104,10 @@
   --animate-wiggle: wiggle 0.5s ease-in-out;
   --animate-float-heart: float-heart 14s linear infinite;
   --animate-heartbeat: heartbeat 1.8s ease-in-out infinite;
+  --animate-unfold: letter-unfold 1.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-crease: crease-fade 2.4s ease-out both;
+  --animate-ink-in: ink-in 1.3s ease-out both;
+  --animate-glow: glow-pulse 3.4s ease-in-out infinite;
 }
 
 :root {
@@ -108,42 +118,49 @@
   --dusty-pink: oklch(0.8 0.085 18);
   --coffee: oklch(0.4 0.05 50);
   /* the scrapbook's main red (the owner asked for red on every page) */
-  --burgundy: oklch(0.47 0.185 24);
+  --burgundy: oklch(0.43 0.16 23);
   --kraft: oklch(0.78 0.06 70);
-  --love-red: oklch(0.52 0.19 24);
-  --love-red-deep: oklch(0.4 0.16 24);
+  --love-red: oklch(0.47 0.17 24);
+  --love-red-deep: oklch(0.37 0.14 23);
   --blush: oklch(0.91 0.045 15);
+  /* the red backdrop of every page, with muted rose and champagne gold accents */
+  --wine: oklch(0.235 0.085 18);
+  --deep-red: oklch(0.335 0.125 22);
+  --rose: oklch(0.72 0.085 15);
+  --champagne: oklch(0.88 0.06 88);
+  --gold: oklch(0.8 0.1 85);
+  --ink: oklch(0.29 0.04 45);
 
-  --background: var(--ivory);
-  --foreground: oklch(0.29 0.04 45);
+  --background: var(--wine);
+  --foreground: var(--ivory);
   --card: var(--paper);
-  --card-foreground: var(--foreground);
+  --card-foreground: var(--ink);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
   --primary: var(--burgundy);
   --primary-foreground: var(--paper);
   --secondary: var(--beige);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.925 0.028 82);
-  --muted-foreground: oklch(0.48 0.045 50);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.3 0.09 20);
+  --muted-foreground: oklch(0.84 0.045 40);
   --accent: var(--dusty-pink);
   --accent-foreground: var(--burgundy);
   --destructive: oklch(0.5 0.17 22);
   --destructive-foreground: var(--paper);
-  --border: oklch(0.83 0.04 75);
-  --input: oklch(0.83 0.04 75);
-  --ring: var(--burgundy);
+  --border: oklch(0.5 0.09 22);
+  --input: oklch(0.5 0.09 22);
+  --ring: var(--champagne);
   --chart-1: var(--burgundy);
   --chart-2: var(--dusty-pink);
   --chart-3: var(--coffee);
   --chart-4: var(--beige);
   --chart-5: var(--kraft);
   --sidebar: var(--paper);
-  --sidebar-foreground: var(--foreground);
+  --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--burgundy);
   --sidebar-primary-foreground: var(--paper);
   --sidebar-accent: var(--beige);
-  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
@@ -203,11 +220,13 @@
   body {
     font-family: var(--font-serif);
     font-size: 1.125rem;
-    /* paper: soft stains + fibre noise */
+    /* deep red backdrop: dark and soft red washes over a fine paper grain */
     background-image:
-      radial-gradient(60rem 40rem at 10% -10%, color-mix(in oklab, var(--dusty-pink) 28%, transparent), transparent 70%),
-      radial-gradient(50rem 40rem at 110% 110%, color-mix(in oklab, var(--beige) 70%, transparent), transparent 70%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.33 0 0 0 0 0.22 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+      radial-gradient(70rem 50rem at 12% -10%, color-mix(in oklab, var(--burgundy) 80%, transparent), transparent 70%),
+      radial-gradient(60rem 50rem at 108% 108%, color-mix(in oklab, var(--love-red-deep) 85%, transparent), transparent 70%),
+      radial-gradient(42rem 30rem at 50% 42%, color-mix(in oklab, var(--rose) 13%, transparent), transparent 72%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.01 0 0 0 0 0.01 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+      linear-gradient(160deg, var(--deep-red), var(--wine) 70%);
     background-attachment: fixed;
   }
 
@@ -226,8 +245,8 @@
   position: fixed;
   inset: -50%;
   z-index: 50;
-  opacity: 0.16;
-  mix-blend-mode: multiply;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
 }
@@ -257,8 +276,8 @@
   justify-content: center;
   gap: 0.5rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in oklab, var(--burgundy) 70%, black);
-  background: linear-gradient(180deg, color-mix(in oklab, var(--burgundy) 88%, white), var(--burgundy));
+  border: 1px solid color-mix(in oklab, var(--champagne) 80%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--love-red) 92%, white), var(--love-red-deep));
   color: var(--paper);
   padding: 0.8rem 2rem;
   font-family: var(--font-serif);
@@ -266,7 +285,8 @@
   font-style: italic;
   letter-spacing: 0.03em;
   box-shadow:
-    0 10px 24px -10px color-mix(in oklab, var(--burgundy) 70%, transparent),
+    0 12px 26px -10px color-mix(in oklab, black 60%, transparent),
+    0 0 0 3px color-mix(in oklab, var(--champagne) 16%, transparent),
     inset 0 1px 0 color-mix(in oklab, white 25%, transparent);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -274,13 +294,15 @@
   cursor: pointer;
   &:hover {
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 16px 30px -10px color-mix(in oklab, var(--burgundy) 75%, transparent);
+    box-shadow:
+      0 18px 32px -10px color-mix(in oklab, black 65%, transparent),
+      0 0 22px color-mix(in oklab, var(--champagne) 35%, transparent);
   }
   &:active {
     transform: translateY(0) scale(0.99);
   }
   &:focus-visible {
-    outline: 2px solid var(--burgundy);
+    outline: 2px solid var(--champagne);
     outline-offset: 3px;
   }
 }
@@ -305,7 +327,7 @@
     transform: translateY(-2px) rotate(-1deg);
   }
   &:focus-visible {
-    outline: 2px solid var(--burgundy);
+    outline: 2px solid var(--champagne);
     outline-offset: 3px;
   }
 }
@@ -330,6 +352,53 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+@keyframes letter-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(-84deg) scaleY(0.3);
+  }
+  30% {
+    opacity: 1;
+  }
+  62% {
+    transform: perspective(1400px) rotateX(9deg) scaleY(1.01);
+  }
+  82% {
+    transform: perspective(1400px) rotateX(-3deg) scaleY(1);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0) scaleY(1);
+  }
+}
+@keyframes crease-fade {
+  from { opacity: 1; }
+  to { opacity: 0.4; }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow:
+      0 0 14px color-mix(in oklab, var(--champagne) 45%, transparent),
+      0 0 38px color-mix(in oklab, var(--gold) 28%, transparent);
+  }
+  50% {
+    text-shadow:
+      0 0 22px color-mix(in oklab, var(--champagne) 70%, transparent),
+      0 0 60px color-mix(in oklab, var(--gold) 45%, transparent);
   }
 }
 @keyframes shake {
@@ -443,4 +512,21 @@
     opacity: 0.7;
     cursor: default;
   }
+}
+
+/* soft champagne glow behind headings that sit on the red backdrop */
+@utility text-glow {
+  text-shadow:
+    0 0 14px color-mix(in oklab, var(--champagne) 45%, transparent),
+    0 0 38px color-mix(in oklab, var(--gold) 28%, transparent);
+}
+
+/* the two fold lines of a letter that was folded in three */
+@utility letter-creases {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to bottom, transparent calc(33.3% - 7px), color-mix(in oklab, var(--coffee) 16%, transparent) 33.3%, color-mix(in oklab, white 55%, transparent) calc(33.3% + 1px), transparent calc(33.3% + 8px)),
+    linear-gradient(to bottom, transparent calc(66.6% - 7px), color-mix(in oklab, var(--coffee) 16%, transparent) 66.6%, color-mix(in oklab, white 55%, transparent) calc(66.6% + 1px), transparent calc(66.6% + 8px));
 }

@@ -23,19 +23,19 @@ function Forever() {
   if (!unlocked) return null;
 
   return (
-    <ScrapbookPage page={7} denseHearts>
+    <ScrapbookPage page={7} denseHearts celebrate="grand" celebrateDelayMs={2600}>
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <Heart className="h-12 w-12 animate-heartbeat text-burgundy" />
+        <Heart className="h-12 w-12 animate-heartbeat text-rose" />
 
         <h1
-          className="mt-6 animate-page-in text-balance text-5xl leading-tight text-burgundy sm:text-6xl md:text-7xl"
+          className="mt-6 animate-page-in text-balance text-5xl leading-tight text-ivory text-glow sm:text-6xl md:text-7xl"
           style={{ animationDelay: "0.4s", animationDuration: "1.8s" }}
         >
           I love you so much my dobu ❤️
         </h1>
 
         <p
-          className="mt-6 max-w-2xl animate-page-in text-balance font-hand text-3xl leading-snug text-coffee sm:text-4xl"
+          className="mt-6 max-w-2xl animate-page-in text-balance font-hand text-3xl leading-snug text-champagne sm:text-4xl"
           style={{ animationDelay: "1.8s", animationDuration: "1.8s" }}
         >
           Here's to another year of loving you, choosing you and making beautiful memories together.
@@ -52,7 +52,7 @@ function Forever() {
         </div>
 
         <p
-          className="mt-12 animate-page-in font-script text-5xl text-burgundy sm:text-6xl"
+          className="mt-12 animate-page-in font-script text-5xl text-ivory text-glow sm:text-6xl"
           style={{ animationDelay: "4.6s", animationDuration: "2s" }}
         >
           Happy New Year, my love

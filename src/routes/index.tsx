@@ -51,15 +51,15 @@ function PolaroidRow({ row }: { row: "top" | "bottom" }) {
 
 function Welcome() {
   return (
-    <ScrapbookPage page={1}>
+    <ScrapbookPage page={1} celebrate="soft">
       <PolaroidRow row="top" />
 
       <div className="my-8 text-center">
-        <p className="font-script text-2xl text-coffee sm:text-3xl">with all my love</p>
-        <h1 className="mt-1 text-balance text-3xl leading-tight text-burgundy sm:text-4xl md:text-5xl">
+        <p className="font-script text-2xl text-champagne sm:text-3xl">with all my love</p>
+        <h1 className="mt-1 animate-glow text-balance text-3xl leading-tight text-ivory text-glow sm:text-4xl md:text-5xl">
           Happy New Year Baby ❤️
         </h1>
-        <p className="mt-2 font-hand text-2xl text-coffee sm:text-3xl">
+        <p className="mt-2 font-hand text-2xl text-ivory/90 sm:text-3xl">
           Another year, another chapter of us...
         </p>
       </div>
