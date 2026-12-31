@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ForeverRouteImport } from './routes/forever'
+import { Route as LetterRouteImport } from './routes/letter'
+import { Route as MemoriesRouteImport } from './routes/memories'
+import { Route as PasscodeRouteImport } from './routes/passcode'
+import { Route as ResolutionsRouteImport } from './routes/resolutions'
+import { Route as SurpriseRouteImport } from './routes/surprise'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForeverRoute = ForeverRouteImport.update({
+  id: '/forever',
+  path: '/forever',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LetterRoute = LetterRouteImport.update({
+  id: '/letter',
+  path: '/letter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemoriesRoute = MemoriesRouteImport.update({
+  id: '/memories',
+  path: '/memories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PasscodeRoute = PasscodeRouteImport.update({
+  id: '/passcode',
+  path: '/passcode',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResolutionsRoute = ResolutionsRouteImport.update({
+  id: '/resolutions',
+  path: '/resolutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurpriseRoute = SurpriseRouteImport.update({
+  id: '/surprise',
+  path: '/surprise',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/forever': typeof ForeverRoute
+  '/letter': typeof LetterRoute
+  '/memories': typeof MemoriesRoute
+  '/passcode': typeof PasscodeRoute
+  '/resolutions': typeof ResolutionsRoute
+  '/surprise': typeof SurpriseRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/forever': typeof ForeverRoute
+  '/letter': typeof LetterRoute
+  '/memories': typeof MemoriesRoute
+  '/passcode': typeof PasscodeRoute
+  '/resolutions': typeof ResolutionsRoute
+  '/surprise': typeof SurpriseRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/forever': typeof ForeverRoute
+  '/letter': typeof LetterRoute
+  '/memories': typeof MemoriesRoute
+  '/passcode': typeof PasscodeRoute
+  '/resolutions': typeof ResolutionsRoute
+  '/surprise': typeof SurpriseRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/forever'
+    | '/letter'
+    | '/memories'
+    | '/passcode'
+    | '/resolutions'
+    | '/surprise'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/forever'
+    | '/letter'
+    | '/memories'
+    | '/passcode'
+    | '/resolutions'
+    | '/surprise'
+  id:
+    | '__root__'
+    | '/'
+    | '/forever'
+    | '/letter'
+    | '/memories'
+    | '/passcode'
+    | '/resolutions'
+    | '/surprise'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ForeverRoute: typeof ForeverRoute
+  LetterRoute: typeof LetterRoute
+  MemoriesRoute: typeof MemoriesRoute
+  PasscodeRoute: typeof PasscodeRoute
+  ResolutionsRoute: typeof ResolutionsRoute
+  SurpriseRoute: typeof SurpriseRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forever': {
+      id: '/forever'
+      path: '/forever'
+      fullPath: '/forever'
+      preLoaderRoute: typeof ForeverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/letter': {
+      id: '/letter'
+      path: '/letter'
+      fullPath: '/letter'
+      preLoaderRoute: typeof LetterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/memories': {
+      id: '/memories'
+      path: '/memories'
+      fullPath: '/memories'
+      preLoaderRoute: typeof MemoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/passcode': {
+      id: '/passcode'
+      path: '/passcode'
+      fullPath: '/passcode'
+      preLoaderRoute: typeof PasscodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resolutions': {
+      id: '/resolutions'
+      path: '/resolutions'
+      fullPath: '/resolutions'
+      preLoaderRoute: typeof ResolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/surprise': {
+      id: '/surprise'
+      path: '/surprise'
+      fullPath: '/surprise'
+      preLoaderRoute: typeof SurpriseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ForeverRoute: ForeverRoute,
+  LetterRoute: LetterRoute,
+  MemoriesRoute: MemoriesRoute,
+  PasscodeRoute: PasscodeRoute,
+  ResolutionsRoute: ResolutionsRoute,
+  SurpriseRoute: SurpriseRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

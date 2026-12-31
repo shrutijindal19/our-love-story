@@ -1,3 +1,7 @@
+## Project rules
+- Photos and the music file are referenced only in `src/lib/media.ts`, and personal text only in `src/lib/content.ts`: the owner swaps them often, so pages never hard-code either.
+- Shared scrapbook pieces (Polaroid, tape, hearts, page layout) live in `src/components/scrapbook.tsx`; the music player sits in `__root.tsx` so audio survives page changes.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
